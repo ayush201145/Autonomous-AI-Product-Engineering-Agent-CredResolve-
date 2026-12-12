@@ -1,0 +1,6 @@
+2026-12-12T09:15:02Z INFO collections.service Initializing dashboard summary for business_date=2026-12-12
+2026-12-12T10:30:11Z ERROR whatsapp.notifier Dispatch failed for account=ACC-1001 reason="gateway rejected template v1_legacy (external template approval required)"
+2026-12-12T10:31:04Z ERROR whatsapp.notifier Dispatch failed for account=ACC-1002 reason="gateway rejected template v1_legacy (external template approval required)"
+2026-12-12T14:20:44Z WARNING collections.reconcile Reconciliation mismatch for 2026-12-12: dashboard_net=148500.00 ledger_settled_net=123500.00 delta=25000.00
+2026-12-12T14:20:45Z WARNING collections.reconcile Found 2 REVERSED rows (GW-9004=15000.00, GW-9005=10000.00) still counted inside net_collected in sample_app/services/collections.py
+2026-12-12T16:45:19Z WARNING dialer.queue Slow queue sort detected: elapsed_ms=1840 batch_size=5000

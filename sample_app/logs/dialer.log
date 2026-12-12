@@ -1,0 +1,3 @@
+2026-12-12T11:15:00+05:30 INFO dialer.policy Outbound call allowed agent_id=AG-101 account_id=ACC-1001 hour_ist=11 policy=RBI-TRAI-2024-CALLING-HOURS
+2026-12-12T19:14:02+05:30 INFO dialer.policy Outbound call blocked agent_id=AG-104 account_id=ACC-1009 hour_ist=19 policy=RBI-TRAI-2024-CALLING-HOURS window=09:00-19:00_IST
+2026-12-12T20:03:18+05:30 INFO dialer.policy Outbound call blocked agent_id=AG-105 account_id=ACC-1010 hour_ist=20 policy=RBI-TRAI-2024-CALLING-HOURS window=09:00-19:00_IST

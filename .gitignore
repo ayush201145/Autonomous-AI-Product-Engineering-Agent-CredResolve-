@@ -34,6 +34,7 @@ npm-debug.log*
 
 # Logs & OS
 *.log
+!sample_app/logs/*.log
 .DS_Store
 Thumbs.db
 .vscode/
