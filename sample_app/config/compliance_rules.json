@@ -1,0 +1,22 @@
+{
+  "policy_version": "2026.1",
+  "dialer_compliance": {
+    "policy_id": "RBI-TRAI-2024-CALLING-HOURS",
+    "calling_window_start_hour_ist": 9,
+    "calling_window_end_hour_ist": 19,
+    "timezone": "Asia/Kolkata",
+    "enforce_dnd": true,
+    "description": "Regulatory mandate prohibits outbound collection calls before 09:00 IST or at/after 19:00 IST (7:00 PM). Overriding requires Compliance Officer sign-off."
+  },
+  "whatsapp_policy": {
+    "policy_id": "CRED-WA-OPTIN-2025",
+    "quiet_hours_start_hour_ist": 19,
+    "quiet_hours_end_hour_ist": 9,
+    "max_reminders_per_account_per_day": 1,
+    "require_explicit_opt_in": true
+  },
+  "collections_reconciliation": {
+    "settled_statuses": ["SETTLED", "PARTIAL"],
+    "excluded_statuses": ["FAILED", "REVERSED"]
+  }
+}
