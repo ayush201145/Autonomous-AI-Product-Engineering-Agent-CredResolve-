@@ -1,0 +1,60 @@
+from __future__ import annotations
+
+import logging
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app.api.auth import router as auth_router
+from app.core.config import settings
+from app.core.database import Base, SessionLocal, engine
+from app.db_seed import seed_initial_data
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s %(levelname)s [%(name)s] %(message)s",
+)
+logger = logging.getLogger("resolveops")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        seed_initial_data(db)
+    finally:
+        db.close()
+    yield
+
+
+def create_app() -> FastAPI:
+    app = FastAPI(
+        title=settings.APP_NAME,
+        version="0.1.0",
+        description="Autonomous AI Product & Engineering Agent Platform",
+        lifespan=lifespan,
+    )
+
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=settings.cors_origins_list,
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @app.get(f"{settings.API_PREFIX}/health", tags=["Health"])
+    def health_check() -> dict[str, str]:
+        return {
+            "status": "ok",
+            "environment": settings.APP_ENV,
+            "llm_provider": settings.LLM_PROVIDER,
+        }
+
+    app.include_router(auth_router, prefix=settings.API_PREFIX)
+    return app
+
+
+app = create_app()
