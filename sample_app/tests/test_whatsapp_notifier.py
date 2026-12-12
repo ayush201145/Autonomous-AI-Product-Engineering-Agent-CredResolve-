@@ -30,3 +30,12 @@ def test_dispatch_requires_approved_gateway_template_and_dedup() -> None:
     )
     assert result.errors == []
     assert result.sent_account_ids == []  # Blocked during quiet hours (20:00 IST) without duplicate sends
+
+
+def test_dispatch_daytime_requires_meta_v2_approval() -> None:
+    result = dispatch_whatsapp_reminders(
+        [{"account_id": "ACC-1001", "opt_in": True}],
+        hour_ist=14,
+    )
+    assert result.errors == []
+    assert result.sent_account_ids == ["ACC-1001"]
