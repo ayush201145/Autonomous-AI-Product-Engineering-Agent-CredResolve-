@@ -107,20 +107,23 @@ class KnowledgeAgent:
         org_id: int,
         query: str,
         exclude_issue_id: int | None = None,
-        threshold: float = 0.72,
+        threshold: float = 0.65,
     ) -> list[dict[str, Any]]:
         issues = db.query(Issue).filter(Issue.org_id == org_id).all()
+        q_tokens = {t for t in re.findall(r"[a-z0-9_]+", query.lower()) if len(t) >= 3}
         matches: list[dict[str, Any]] = []
         for issue in issues:
             if exclude_issue_id and issue.id == exclude_issue_id:
                 continue
             target_text = f"{issue.title} {issue.description}"
+            t_tokens = {t for t in re.findall(r"[a-z0-9_]+", target_text.lower()) if len(t) >= 3}
+            containment = len(q_tokens & t_tokens) / max(1, len(q_tokens)) if q_tokens else 0.0
             overlap = _token_overlap_score(query, target_text)
             vec = cosine_similarity(
                 compute_lightweight_embedding(query),
                 compute_lightweight_embedding(target_text),
             )
-            score = 0.5 * overlap + 0.5 * vec
+            score = 0.45 * containment + 0.35 * vec + 0.20 * overlap
             if score >= threshold:
                 matches.append(
                     {

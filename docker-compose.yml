@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: resolveops
+      POSTGRES_PASSWORD: resolveops_dev_password
+      POSTGRES_DB: resolveops
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U resolveops"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: production
+      DATABASE_URL: postgresql+psycopg2://resolveops:resolveops_dev_password@postgres:5432/resolveops
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-use-at-least-32-chars}
+      LLM_PROVIDER: ${LLM_PROVIDER:-local_adapter}
+      LLM_MODEL: ${LLM_MODEL:-deterministic-agent-v1}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ALLOW_LOCAL_FALLBACK: ${ALLOW_LOCAL_FALLBACK:-true}
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:

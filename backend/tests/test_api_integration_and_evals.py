@@ -199,6 +199,7 @@ def test_scenarios_3_5_custom_failure_injection_and_knowledge(client) -> None:
     assert eval_resp.status_code == 200
     metrics = eval_resp.json()["metrics"]
     assert metrics["classification_correctness"] == 1.0
+    assert metrics["duplicate_detection_accuracy"] == 1.0
     assert metrics["hallucination_rate"] == 0.0
     assert metrics["escalation_correctness"] == 1.0
     assert metrics["conflict_preservation_pass"] is True
