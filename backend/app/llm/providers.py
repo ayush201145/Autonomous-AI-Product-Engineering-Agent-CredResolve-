@@ -177,6 +177,14 @@ class LLMRouter:
                 if self.provider == "ollama":
                     return self._call_ollama(messages, tools or [], json_mode, t0)
                 raise ValueError(f"Unsupported provider '{self.provider}'")
+            except httpx.HTTPStatusError as exc:
+                last_err = f"{type(exc).__name__}: {exc}"
+                logger.warning("LLM call attempt %s failed (%s): %s", attempt + 1, self.provider, last_err)
+                # Do not retry permanent 4xx errors other than 429 rate-limits
+                if 400 <= exc.response.status_code < 500 and exc.response.status_code != 429:
+                    break
+                if attempt < settings.LLM_MAX_RETRIES:
+                    time.sleep(0.25 * (attempt + 1))
             except (httpx.HTTPError, ValueError, KeyError, json.JSONDecodeError) as exc:
                 last_err = f"{type(exc).__name__}: {exc}"
                 logger.warning("LLM call attempt %s failed (%s): %s", attempt + 1, self.provider, last_err)

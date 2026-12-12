@@ -97,7 +97,10 @@ def run_sandbox_tests(
         if test_target != sandbox_repo and sandbox_repo not in test_target.parents:
             raise ValueError("Invalid test target outside sandbox")
 
-        cmd = [sys.executable, "-m", "pytest", target_test_path, "-v", "--tb=short"]
+        cmd = [sys.executable, "-m", "pytest", target_test_path]
+        if injected_failure_note and target_test_path != "tests":
+            cmd.append("tests/test_injected_regression.py")
+        cmd.extend(["-v", "--tb=short"])
         proc = subprocess.run(
             cmd,
             cwd=str(sandbox_repo),

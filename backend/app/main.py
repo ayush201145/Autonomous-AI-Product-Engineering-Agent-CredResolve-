@@ -6,7 +6,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.admin import router as admin_router
+from app.api.approvals import router as approvals_router
 from app.api.auth import router as auth_router
+from app.api.conversations import router as conversations_router
+from app.api.dashboard import router as dashboard_router
+from app.api.issues import router as issues_router
+from app.api.knowledge import router as knowledge_router
+from app.api.prds import router as prds_router
+from app.api.scenarios import router as scenarios_router
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.db_seed import seed_initial_data
@@ -54,6 +62,14 @@ def create_app() -> FastAPI:
         }
 
     app.include_router(auth_router, prefix=settings.API_PREFIX)
+    app.include_router(dashboard_router, prefix=settings.API_PREFIX)
+    app.include_router(conversations_router, prefix=settings.API_PREFIX)
+    app.include_router(issues_router, prefix=settings.API_PREFIX)
+    app.include_router(prds_router, prefix=settings.API_PREFIX)
+    app.include_router(approvals_router, prefix=settings.API_PREFIX)
+    app.include_router(knowledge_router, prefix=settings.API_PREFIX)
+    app.include_router(scenarios_router, prefix=settings.API_PREFIX)
+    app.include_router(admin_router, prefix=settings.API_PREFIX)
     return app
 
 

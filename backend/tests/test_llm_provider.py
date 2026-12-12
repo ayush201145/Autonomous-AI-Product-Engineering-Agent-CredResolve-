@@ -25,7 +25,11 @@ def test_local_adapter_explicitly_identified() -> None:
     assert resp.error is None
 
 
-def test_missing_cloud_key_reports_honestly_without_fallback() -> None:
+def test_missing_cloud_key_reports_honestly_without_fallback(monkeypatch) -> None:
+    from app.llm import providers as llm_mod
+
+    llm_mod.set_runtime_api_key("openai", "")
+    monkeypatch.setattr(llm_mod.settings, "OPENAI_API_KEY", "")
     router = LLMRouter(provider="openai", model="gpt-4o-mini", allow_local_fallback=False)
     resp = router.chat([LLMMessage(role="user", content="hello")])
     assert resp.error is not None
