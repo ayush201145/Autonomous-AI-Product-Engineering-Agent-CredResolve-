@@ -6,9 +6,13 @@
 - Optional for containerized Postgres deployment: Docker & Docker Compose
 
 ## 1. Environment Configuration
-Copy `.env.example` to `.env` in the repository root:
-- Leave `LLM_PROVIDER=local_adapter` to run offline without API keys.
-- To enable a live model, set `LLM_PROVIDER=openai` (or `gemini`, `anthropic`, `ollama`), set `LLM_MODEL`, and provide the corresponding API key (`OPENAI_API_KEY`, `GEMINI_API_KEY`, or `ANTHROPIC_API_KEY`).
+Copy `.env.example` to `.env` in the repository root (a gitignored `.env` template is pre-created locally):
+- The default provider is **Google Gemini 2.5 Flash** (`LLM_PROVIDER=gemini`, `LLM_MODEL=gemini-2.5-flash`).
+- Paste your API key in `.env`:
+  ```env
+  GEMINI_API_KEY=your_gemini_api_key_here
+  ```
+- When `GEMINI_API_KEY` is blank and `ALLOW_LOCAL_FALLBACK=true`, the backend automatically falls back to `local_adapter` and marks fallback metadata transparently so local testing still runs without credentials.
 
 ## 2. Backend Setup (Local Windows / macOS / Linux)
 ```powershell

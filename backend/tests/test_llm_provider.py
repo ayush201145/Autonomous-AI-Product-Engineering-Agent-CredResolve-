@@ -83,13 +83,15 @@ def test_openai_mock_transport_tool_calling_and_structured_json(monkeypatch) -> 
     llm_mod.set_runtime_api_key("openai", "")
 
 
-def test_gemini_mock_transport(monkeypatch) -> None:
+def test_gemini_mock_transport() -> None:
     from app.llm import providers as llm_mod
 
     llm_mod.set_runtime_api_key("gemini", "test-gemini-key")
 
     def handler(request: httpx.Request) -> httpx.Response:
         assert "generateContent" in str(request.url)
+        assert request.headers.get("x-goog-api-key") == "test-gemini-key"
+        assert "test-gemini-key" not in str(request.url)
         return httpx.Response(
             200,
             json={
@@ -98,6 +100,7 @@ def test_gemini_mock_transport(monkeypatch) -> None:
                     {
                         "content": {
                             "parts": [
+                                {"text": "internal reasoning", "thought": True},
                                 {"text": '{"category": "config_or_ops", "confidence": 0.95}'},
                             ]
                         }
@@ -113,6 +116,19 @@ def test_gemini_mock_transport(monkeypatch) -> None:
     )
     assert parsed.category == "config_or_ops"
     assert resp.provider == "gemini"
+    assert resp.model == "gemini-2.5-flash"
     assert estimate_cost("gemini-2.5-flash", 1000, 1000) > 0
 
     llm_mod.set_runtime_api_key("gemini", "")
+
+
+def test_gemini_missing_key_falls_back_cleanly_when_enabled(monkeypatch) -> None:
+    from app.llm import providers as llm_mod
+
+    llm_mod.set_runtime_api_key("gemini", "")
+    monkeypatch.setattr(llm_mod.settings, "GEMINI_API_KEY", "")
+    router = LLMRouter(provider="gemini", model="gemini-2.5-flash", allow_local_fallback=True)
+    resp = router.chat([LLMMessage(role="user", content="hello")])
+    assert resp.used_fallback is True
+    assert resp.provider == "local_adapter"
+    assert "not configured" in (resp.error or "").lower()

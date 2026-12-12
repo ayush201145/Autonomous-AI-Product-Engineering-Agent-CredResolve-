@@ -79,7 +79,7 @@ Workflow state is persisted across 22 tables (`organizations`, `roles`, `users`,
 Full step-by-step instructions are in [SETUP.md](SETUP.md). Quick start:
 
 ```powershell
-# 1. Configure environment (defaults to local_adapter offline mode; add OPENAI_API_KEY / GEMINI_API_KEY for cloud LLMs)
+# 1. Configure environment (defaults to Gemini 2.5 Flash; add GEMINI_API_KEY in .env)
 copy .env.example .env
 
 # 2. Backend

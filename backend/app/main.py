@@ -18,6 +18,7 @@ from app.api.scenarios import router as scenarios_router
 from app.core.config import settings
 from app.core.database import Base, SessionLocal, engine
 from app.db_seed import seed_initial_data
+from app.llm.providers import LLMRouter
 
 logging.basicConfig(
     level=logging.INFO,
@@ -54,11 +55,14 @@ def create_app() -> FastAPI:
     )
 
     @app.get(f"{settings.API_PREFIX}/health", tags=["Health"])
-    def health_check() -> dict[str, str]:
+    def health_check() -> dict[str, str | bool]:
+        status_info = LLMRouter().get_provider_status()
         return {
             "status": "ok",
             "environment": settings.APP_ENV,
-            "llm_provider": settings.LLM_PROVIDER,
+            "llm_provider": str(status_info["provider"]),
+            "llm_model": str(status_info["model"]),
+            "live_llm_ready": bool(status_info["live_llm_ready"]),
         }
 
     app.include_router(auth_router, prefix=settings.API_PREFIX)

@@ -28,7 +28,7 @@ class UpdateProviderConfigRequest(BaseModel):
     base_url: Optional[str] = Field(default=None, max_length=255)
     allow_local_fallback: bool = True
     temperature: float = Field(default=0.1, ge=0.0, le=1.5)
-    max_tokens: int = Field(default=1400, ge=128, le=8192)
+    max_tokens: int = Field(default=4096, ge=128, le=8192)
     api_key: Optional[str] = Field(default=None, max_length=300)
 
 
@@ -109,7 +109,7 @@ def get_provider_config(
     return {
         **status_info,
         "temperature": cfg.temperature if cfg else 0.1,
-        "max_tokens": cfg.max_tokens if cfg else 1400,
+        "max_tokens": cfg.max_tokens if cfg else 4096,
     }
 
 

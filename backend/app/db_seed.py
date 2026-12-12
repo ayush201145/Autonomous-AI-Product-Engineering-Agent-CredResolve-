@@ -78,7 +78,8 @@ def seed_initial_data(db: Session) -> None:
                 )
             )
 
-    if db.query(ProviderConfig).filter(ProviderConfig.org_id == org.id).first() is None:
+    prov_cfg = db.query(ProviderConfig).filter(ProviderConfig.org_id == org.id).first()
+    if prov_cfg is None:
         db.add(
             ProviderConfig(
                 org_id=org.id,
@@ -86,9 +87,14 @@ def seed_initial_data(db: Session) -> None:
                 model=settings.LLM_MODEL,
                 allow_local_fallback=settings.ALLOW_LOCAL_FALLBACK,
                 temperature=0.1,
-                max_tokens=1400,
+                max_tokens=4096,
             )
         )
+    elif prov_cfg.updated_by_id is None:
+        # Keep un-customized DB config synced with .env settings on restart
+        prov_cfg.provider = settings.LLM_PROVIDER
+        prov_cfg.model = settings.LLM_MODEL
+        prov_cfg.allow_local_fallback = settings.ALLOW_LOCAL_FALLBACK
 
     seed_docs = [
         {

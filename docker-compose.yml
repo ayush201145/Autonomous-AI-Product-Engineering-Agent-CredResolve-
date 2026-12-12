@@ -23,8 +23,8 @@ services:
       APP_ENV: production
       DATABASE_URL: postgresql+psycopg2://resolveops:resolveops_dev_password@postgres:5432/resolveops
       JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-use-at-least-32-chars}
-      LLM_PROVIDER: ${LLM_PROVIDER:-local_adapter}
-      LLM_MODEL: ${LLM_MODEL:-deterministic-agent-v1}
+      LLM_PROVIDER: ${LLM_PROVIDER:-gemini}
+      LLM_MODEL: ${LLM_MODEL:-gemini-2.5-flash}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}

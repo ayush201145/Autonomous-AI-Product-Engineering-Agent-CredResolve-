@@ -14,7 +14,7 @@ class RequirementExtractionOutput(BaseModel):
     intent_summary: str
     domain_area: str = "general"
     likely_track: str = "unknown"  # bug_or_ops | product_requirement | compliance_check | unknown
-    extracted_slots: dict[str, str] = Field(default_factory=dict)
+    extracted_slots: dict[str, Any] = Field(default_factory=dict)
     missing_fields: list[str] = Field(default_factory=list)
     assumptions_challenged: list[str] = Field(default_factory=list)
     followup_questions: list[str] = Field(default_factory=list)

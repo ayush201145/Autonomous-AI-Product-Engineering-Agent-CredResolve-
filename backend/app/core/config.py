@@ -28,10 +28,10 @@ class Settings(BaseSettings):
 
     DATABASE_URL: str = f"sqlite:///{(BACKEND_DIR / 'data' / 'resolveops.db').as_posix()}"
 
-    LLM_PROVIDER: str = "local_adapter"
-    LLM_MODEL: str = "deterministic-agent-v1"
+    LLM_PROVIDER: str = "gemini"
+    LLM_MODEL: str = "gemini-2.5-flash"
     ALLOW_LOCAL_FALLBACK: bool = True
-    LLM_TIMEOUT_SECONDS: int = 45
+    LLM_TIMEOUT_SECONDS: int = 60
     LLM_MAX_RETRIES: int = 2
 
     OPENAI_API_KEY: str = ""

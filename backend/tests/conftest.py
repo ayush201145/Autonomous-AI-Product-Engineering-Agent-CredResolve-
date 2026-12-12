@@ -12,6 +12,7 @@ BACKEND_ROOT = Path(__file__).resolve().parents[1]
 if str(BACKEND_ROOT) not in sys.path:
     sys.path.insert(0, str(BACKEND_ROOT))
 
+from app.core.config import settings  # noqa: E402
 from app.core.database import Base, create_db_engine, get_db  # noqa: E402
 from app.core.security import create_access_token  # noqa: E402
 from app.db_seed import seed_initial_data  # noqa: E402
@@ -20,7 +21,10 @@ from app.models.entities import User  # noqa: E402
 
 
 @pytest.fixture()
-def test_db(tmp_path: Path):
+def test_db(tmp_path: Path, monkeypatch):
+    # Keep unit/integration tests deterministic and offline even when .env has GEMINI_API_KEY
+    monkeypatch.setattr(settings, "LLM_PROVIDER", "local_adapter")
+    monkeypatch.setattr(settings, "LLM_MODEL", "deterministic-agent-v1")
     db_path = tmp_path / "test_resolveops.db"
     eng = create_db_engine(f"sqlite:///{db_path.as_posix()}")
     Base.metadata.create_all(bind=eng)

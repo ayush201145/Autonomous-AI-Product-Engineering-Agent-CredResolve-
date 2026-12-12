@@ -82,11 +82,14 @@ class LLMRouter:
         base_url: str | None = None,
         allow_local_fallback: bool | None = None,
         temperature: float = 0.1,
-        max_tokens: int = 1400,
+        max_tokens: int = 4096,
         http_transport: httpx.BaseTransport | None = None,
     ) -> None:
         self.provider = (provider or settings.LLM_PROVIDER).lower()
-        self.model = model or settings.LLM_MODEL
+        chosen_model = model or settings.LLM_MODEL
+        if self.provider == "gemini" and chosen_model == "deterministic-agent-v1":
+            chosen_model = settings.GEMINI_MODEL
+        self.model = chosen_model
         self.base_url = base_url
         self.allow_local_fallback = (
             settings.ALLOW_LOCAL_FALLBACK if allow_local_fallback is None else allow_local_fallback
@@ -341,9 +344,10 @@ class LLMRouter:
                 }
             ]
 
-        url = f"{self._resolved_base_url()}/models/{model}:generateContent?key={api_key}"
+        url = f"{self._resolved_base_url()}/models/{model}:generateContent"
+        headers = {"x-goog-api-key": api_key, "Content-Type": "application/json"}
         with self._client() as client:
-            r = client.post(url, json=payload)
+            r = client.post(url, json=payload, headers=headers)
             r.raise_for_status()
             data = r.json()
 
@@ -352,6 +356,8 @@ class LLMRouter:
         text_parts: list[str] = []
         tool_calls: list[ToolCallRequest] = []
         for idx, part in enumerate(parts):
+            if part.get("thought"):
+                continue
             if "text" in part:
                 text_parts.append(part["text"])
             if "functionCall" in part:

@@ -363,12 +363,12 @@ class ProviderConfig(Base):
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), unique=True, nullable=False, index=True)
-    provider: Mapped[str] = mapped_column(String(40), default="local_adapter", nullable=False)
-    model: Mapped[str] = mapped_column(String(100), default="deterministic-agent-v1", nullable=False)
+    provider: Mapped[str] = mapped_column(String(40), default="gemini", nullable=False)
+    model: Mapped[str] = mapped_column(String(100), default="gemini-2.5-flash", nullable=False)
     base_url: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     allow_local_fallback: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     temperature: Mapped[float] = mapped_column(Float, default=0.1, nullable=False)
-    max_tokens: Mapped[int] = mapped_column(Integer, default=1400, nullable=False)
+    max_tokens: Mapped[int] = mapped_column(Integer, default=4096, nullable=False)
     updated_by_id: Mapped[Optional[int]] = mapped_column(ForeignKey("users.id"), nullable=True)
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, onupdate=utcnow, nullable=False)
 
