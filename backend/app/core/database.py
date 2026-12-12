@@ -30,8 +30,17 @@ def _resolve_ipv4_connect_args(db_url: str) -> dict[str, Any]:
         if parsed.hostname:
             port = parsed.port or 5432
             infos = socket.getaddrinfo(parsed.hostname, port, socket.AF_INET, socket.SOCK_STREAM)
-            if infos:
-                args["hostaddr"] = infos[0][4][0]
+            ips = list(dict.fromkeys(info[4][0] for info in infos))
+            # Pick the first IPv4 address that completes a TCP handshake cleanly
+            for ip in ips:
+                try:
+                    with socket.create_connection((ip, port), timeout=3):
+                        args["hostaddr"] = ip
+                        return args
+                except OSError:
+                    continue
+            if ips:
+                args["hostaddr"] = ips[0]
     except OSError:
         pass
     return args
