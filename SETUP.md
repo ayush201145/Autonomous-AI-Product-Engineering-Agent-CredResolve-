@@ -54,3 +54,7 @@ docker compose up --build
 ```
 - Frontend: `http://localhost:3000`
 - Backend API: `http://localhost:8000/docs`
+
+## 5. Cloud Deployment (Render Backend + Vercel Frontend)
+- Render blueprint: [render.yaml](render.yaml)
+- Vercel SPA & API config: [frontend/vercel.json](frontend/vercel.json) and `VITE_API_BASE_URL` in [frontend/src/lib/api.ts](frontend/src/lib/api.ts)

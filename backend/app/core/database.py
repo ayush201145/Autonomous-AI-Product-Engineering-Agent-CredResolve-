@@ -13,6 +13,14 @@ class Base(DeclarativeBase):
     pass
 
 
+def normalize_database_url(db_url: str) -> str:
+    if db_url.startswith("postgres://"):
+        return db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+    if db_url.startswith("postgresql://"):
+        return db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
+    return db_url
+
+
 def _ensure_sqlite_dir(db_url: str) -> None:
     if db_url.startswith("sqlite:///"):
         raw_path = db_url.replace("sqlite:///", "", 1)
@@ -21,7 +29,7 @@ def _ensure_sqlite_dir(db_url: str) -> None:
 
 
 def create_db_engine(db_url: str | None = None):
-    url = db_url or settings.DATABASE_URL
+    url = normalize_database_url(db_url or settings.DATABASE_URL)
     _ensure_sqlite_dir(url)
     connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
     eng = create_engine(url, connect_args=connect_args, future=True)
