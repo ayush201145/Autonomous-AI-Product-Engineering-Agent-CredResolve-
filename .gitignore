@@ -2,6 +2,12 @@
 .env
 .env.local
 .env.*.local
+.env.render
+.env.vercel
+backend/.env*
+!backend/.env.example
+frontend/.env*
+!frontend/.env.example
 *.key
 *.pem
 
