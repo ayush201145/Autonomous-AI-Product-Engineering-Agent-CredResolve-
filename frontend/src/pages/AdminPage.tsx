@@ -48,7 +48,7 @@ export function AdminPage() {
 
   // Provider form
   const [provName, setProvName] = useState("gemini");
-  const [provModel, setProvModel] = useState("gemini-2.5-flash");
+  const [provModel, setProvModel] = useState("gemini-3.5-flash");
   const [provBaseUrl, setProvBaseUrl] = useState("");
   const [provApiKey, setProvApiKey] = useState("");
   const [allowFallback, setAllowFallback] = useState(true);
@@ -240,7 +240,7 @@ export function AdminPage() {
                 onChange={(e) => {
                   const next = e.target.value;
                   setProvName(next);
-                  if (next === "gemini") setProvModel("gemini-2.5-flash");
+                  if (next === "gemini") setProvModel("gemini-3.5-flash");
                   else if (next === "openai") setProvModel("gpt-4o-mini");
                   else if (next === "anthropic") setProvModel("claude-3-5-sonnet-latest");
                   else if (next === "ollama") setProvModel("llama3.1");
@@ -248,7 +248,7 @@ export function AdminPage() {
                 }}
                 className="w-full px-3 py-2 border border-slate-300 rounded bg-white"
               >
-                <option value="gemini">gemini (Google Gemini 2.5 Flash)</option>
+                <option value="gemini">gemini (Google Gemini 3.5 Flash)</option>
                 <option value="openai">openai (OpenAI / Compatible)</option>
                 <option value="anthropic">anthropic (Claude)</option>
                 <option value="ollama">ollama (Local Server)</option>

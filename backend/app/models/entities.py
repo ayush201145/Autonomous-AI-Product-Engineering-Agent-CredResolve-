@@ -364,7 +364,7 @@ class ProviderConfig(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
     org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), unique=True, nullable=False, index=True)
     provider: Mapped[str] = mapped_column(String(40), default="gemini", nullable=False)
-    model: Mapped[str] = mapped_column(String(100), default="gemini-2.5-flash", nullable=False)
+    model: Mapped[str] = mapped_column(String(100), default="gemini-3.5-flash", nullable=False)
     base_url: Mapped[Optional[str]] = mapped_column(String(255), nullable=True)
     allow_local_fallback: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     temperature: Mapped[float] = mapped_column(Float, default=0.1, nullable=False)

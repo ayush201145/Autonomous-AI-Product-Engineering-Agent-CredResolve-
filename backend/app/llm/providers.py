@@ -21,6 +21,7 @@ T = TypeVar("T", bound=BaseModel)
 MODEL_COST_PER_1M: dict[str, tuple[float, float]] = {
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4o": (2.50, 10.00),
+    "gemini-3.5-flash": (0.15, 0.60),
     "gemini-2.5-flash": (0.15, 0.60),
     "gemini-2.5-pro": (1.25, 5.00),
     "claude-3-5-sonnet-latest": (3.00, 15.00),
