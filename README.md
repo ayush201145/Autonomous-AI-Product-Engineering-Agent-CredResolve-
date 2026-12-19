@@ -20,7 +20,7 @@ Operations and business teams commonly submit incomplete reports such as *"The c
 
 ## Architecture Overview
 
-Detailed module communication and diagram live in [ARCHITECTURE.md](ARCHITECTURE.md). Engineering trade-offs are recorded in [DECISION_LOG.md](DECISION_LOG.md), and milestone progress in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Detailed module communication and diagram live in [ARCHITECTURE.md](ARCHITECTURE.md). Engineering trade-offs are recorded in [DECISION_LOG.md](DECISION_LOG.md), problem-solution rationale in [PROBLEMS_SOLUTIONS_AND_WHY.md](PROBLEMS_SOLUTIONS_AND_WHY.md), and milestone progress in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ```text
 React + Vite UI  --->  FastAPI + JWT Auth + RBAC  --->  AgentOrchestrator
